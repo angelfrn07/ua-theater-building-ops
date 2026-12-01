@@ -39,6 +39,8 @@ Johnny accepted the share. `power-church-bms` now shows in his tailnet, offline 
 The Ruckus Wi-Fi WAS working after the 10/17 reset (the Pi was online through it), so the
 Wi-Fi isn't the first suspect, but still check it.
 
+**Whoever gets to the church first, please look into this.**
+
 **At the booth (Pi 3, micro-USB power, panel cable in its Ethernet port):**
 1. **Look at the lights.** Red = power. Green flickering = it's reading the SD card.
    No red light → bad power supply or outlet (it needs a 5V 2.5A micro-USB supply).
@@ -51,15 +53,17 @@ Wi-Fi isn't the first suspect, but still check it.
    should show MAC `b8:27:eb:e8:7a:14` at .94.
 6. Still nothing? Plug an HDMI monitor into the Pi and take a photo of the screen for Johnny/Angel.
 
-**If the SD card is dead, there are backups:**
-- **Plan A, the spare card in the booth (fastest):** the old Pi 4's SD card, labeled
-  "SPARE - power-church-bms 2026-10". It holds the full working setup and the same Tailscale identity
-  (room settings as of 10/17). Put it in the **Pi 3** in place of the dead card and power on.
-  It should boot on the Pi 3 but has not been tested there. NEVER run two cards/Pis at the same time.
-- **Plan B, rebuild a fresh card:** a new **32 GB+ High Endurance** SD card, built from
-  `pi-bms-bridge/deploy/NEW-PI-SETUP.md` plus Johnny's private backup (taken 10/15 and
-  matched the live settings on 10/17; it holds the passwords and Tailscale identity, so it's
-  on Johnny's Mac only). Johnny's Claude can build it at home. Bring Johnny a blank card.
+**If the SD card is dead (CORRECTED 2026-11-30):**
+- **There is NO spare card in the booth.** The old Pi 4's SD card is gone. Don't go looking for it.
+- **The fix is to rebuild a fresh card from Johnny's backup.** Pull the dead card (or bring the
+  whole Pi 3 + its micro-USB power supply) to Johnny, along with a new **32 GB+ High Endurance**
+  micro-SD card (SanDisk High Endurance / Samsung PRO Endurance). Johnny's Claude rebuilds it at
+  home in about an hour using `pi-bms-bridge/deploy/NEW-PI-SETUP.md` plus his private backup
+  (`~/PowerChurch-Pi-Backup/2026-10-15/` on his Mac). That backup holds the code, room settings,
+  schedule, panel/dashboard/Wi-Fi passwords and the Tailscale identity, so the rebuilt card comes
+  back as the same `power-church-bms` and the share to Johnny keeps working. The backup is
+  **not** in this repo on purpose: it has passwords and the Tailscale key, and this repo is public.
+- Room settings in the backup match 10/17. Anything changed after that gets re-set on the page.
 - **If the Pi board itself is dead** (no red light with a known-good supply): any Pi 3/4/5 +
   Plan B. (The old Pi 4 board is dead, so it's no use.)
 
