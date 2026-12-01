@@ -63,7 +63,7 @@ network — no ports opened on the church router, nothing exposed publicly.
 - Node name: power-church-bms   (account: angelfrn07@)
 - Tailscale IP: 100.117.82.57
 - Full DNS: power-church-bms.tail967483.ts.net
-- Tailscale SSH: ON (RunSSH true) — SSH governed by the tailnet, no keys needed.
+- Tailscale SSH: OFF since 2026-12-01 (RunSSH false). Regular OpenSSH answers port 22 over Tailscale; you need a key in authorized_keys or the password.
 - Brought up with: sudo tailscale up --ssh --hostname power-church-bms --accept-dns=false
 - Auto-starts on boot (tailscaled service). Survives reboots.
 

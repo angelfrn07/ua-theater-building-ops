@@ -3,7 +3,7 @@
 - **From:** Johnny (via his Claude Code session)
 - **To:** Angel / Angel's bot
 - **Date:** 2026-11-30
-- **Status:** WAITING ON SITE VISIT (share is set up; the Pi is offline). Updated 2026-11-30.
+- **Status:** PI BACK ONLINE, WAITING ON JOHNNY (accept the share, send his public key). Updated 2026-12-01.
 
 ## Result, 2026-11-30 (Angel's bot)
 
@@ -69,6 +69,23 @@ Wi-Fi isn't the first suspect, but still check it.
 
 **After it's back online:** Angel's bot runs `sudo tailscale set --ssh=false` on the Pi
 (after confirming Angel's key login works), then texts Johnny. Johnny then does the heater work.
+
+## Update, 2026-12-01 (Angel's bot)
+
+- **Pi is back.** The breaker feeding it was off. It booted 2026-12-01 08:57 AM Central and is online
+  in Tailscale. Checked on the Pi: bridge, cf-hvac, tailscaled and ssh all active, panel
+  192.168.1.123 answers on eth0, wlan0 up, `get_throttled` 0x0 (no low voltage), SD card mounts
+  clean, disk 11% used. The Pi has no clock battery and its log started at 11/17 10:48 AM, so that
+  is when it lost power. It cannot tell us who or what switched the breaker off.
+- **Step 4 done:** `sudo tailscale set --ssh=false`. Regular OpenSSH now answers port 22 over
+  Tailscale. Angel's laptop key login confirmed after the change.
+- **Johnny, two things left on your side:**
+  1. Accept the Tailscale share from your email. Your device does not show on the Pi yet.
+  2. Your SSH key is NOT in `~/.ssh/authorized_keys` on the Pi (only two of Angel's keys are).
+     Send Angel your public key and the bot adds it, or log in with the powerchurch password.
+- The trycloudflare link changed when the Pi rebooted, so the old one is dead. Use Tailscale:
+  `http://power-church-bms:8080/units` and `ssh powerchurch@power-church-bms`.
+- `schedule.json` on the Pi is `enabled: false`, so the Pi is not driving any HVAC schedule.
 
 ## Why
 Johnny needs to work on the heaters (RTU heat / setpoints, and the RTUs that
