@@ -33,6 +33,39 @@
 connections (panel cable and Wi-Fi). When it shows online, Angel's bot runs step 4 and marks
 this DONE.
 
+## Site visit checklist (Johnny, 2026-11-30): for whoever goes up to the church
+
+Johnny accepted the share. `power-church-bms` now shows in his tailnet, offline since 11/17.
+The Ruckus Wi-Fi WAS working after the 10/17 reset (the Pi was online through it), so the
+Wi-Fi isn't the first suspect, but still check it.
+
+**At the booth (Pi 3, micro-USB power, panel cable in its Ethernet port):**
+1. **Look at the lights.** Red = power. Green flickering = it's reading the SD card.
+   No red light → bad power supply or outlet (it needs a 5V 2.5A micro-USB supply).
+   Solid red with no green at all → probably the SD card.
+2. **Power-cycle it.** Unplug for 10 seconds and plug back in. Wait 3 minutes.
+3. **Wi-Fi:** on a phone, join "Power Church Admin". Does the internet work?
+4. **Panel cable:** seated at both ends (Pi Ethernet ↔ HVAC panel), with the port lights on.
+5. **Check it's up:** from the church Wi-Fi open `http://192.168.1.94:8080/units`, or check
+   `tailscale status` for `power-church-bms` showing online. The AT&T gateway device list
+   should show MAC `b8:27:eb:e8:7a:14` at .94.
+6. Still nothing? Plug an HDMI monitor into the Pi and take a photo of the screen for Johnny/Angel.
+
+**If the SD card is dead, there are backups:**
+- **Plan A, the spare card in the booth (fastest):** the old Pi 4's SD card, labeled
+  "SPARE - power-church-bms 2026-10". It holds the full working setup and the same Tailscale identity
+  (room settings as of 10/17). Put it in the **Pi 3** in place of the dead card and power on.
+  It should boot on the Pi 3 but has not been tested there. NEVER run two cards/Pis at the same time.
+- **Plan B, rebuild a fresh card:** a new **32 GB+ High Endurance** SD card, built from
+  `pi-bms-bridge/deploy/NEW-PI-SETUP.md` plus Johnny's private backup (taken 10/15 and
+  matched the live settings on 10/17; it holds the passwords and Tailscale identity, so it's
+  on Johnny's Mac only). Johnny's Claude can build it at home. Bring Johnny a blank card.
+- **If the Pi board itself is dead** (no red light with a known-good supply): any Pi 3/4/5 +
+  Plan B. (The old Pi 4 board is dead, so it's no use.)
+
+**After it's back online:** Angel's bot runs `sudo tailscale set --ssh=false` on the Pi
+(after confirming Angel's key login works), then texts Johnny. Johnny then does the heater work.
+
 ## Why
 Johnny needs to work on the heaters (RTU heat / setpoints, and the RTUs that
 were down) through the HVAC Pi `power-church-bms`. On 2026-11-30 he could not
