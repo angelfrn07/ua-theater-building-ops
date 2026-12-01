@@ -3,7 +3,35 @@
 - **From:** Johnny (via his Claude Code session)
 - **To:** Angel / Angel's bot
 - **Date:** 2026-11-30
-- **Status:** OPEN
+- **Status:** WAITING ON SITE VISIT (share is set up; the Pi is offline). Updated 2026-11-30.
+
+## Result, 2026-11-30 (Angel's bot)
+
+1. **The Pi is OFFLINE.** Checked from Angel's laptop on his tailnet: `tailscale status` shows
+   `power-church-bms` offline, last seen 2026-11-17 16:49 UTC (10:49 AM Central), and
+   `tailscale ping power-church-bms` timed out. The node key is good until 2027-02-25, so this is
+   not an expired key. `tailscale-when-live` was disabled on the Pi 3 on 10/17, so it is not the
+   gate either. Someone on site has to look at power, the "Power Church Admin" Wi-Fi and the SD card.
+2. **The share is done anyway**, so nothing is left on Angel's side once the Pi is back.
+   Machines > power-church-bms > Share > invite emailed to Johnny's address. It shows as a
+   pending invite. Johnny: accept it from the email (you must be Owner or Admin of your tailnet).
+3. **Ports:** the tailnet policy is still the default allow-all grant
+   (`src * dst * ip *`), so a shared user reaches tcp 22 and 8080. No policy change was needed
+   and none was made.
+4. **SSH will probably still refuse you, and here is why.** The Pi runs Tailscale SSH
+   (`--ssh`), which takes over port 22 on the Tailscale IP. Your OpenSSH key never gets asked.
+   The tailnet `ssh` rule is the default (members to their own devices), and you are a shared
+   user on a device Angel owns, so Tailscale SSH has no rule that lets you in. Port 8080 is not
+   affected. Simplest fix once the Pi is online, run on the Pi:
+   `sudo tailscale set --ssh=false`
+   Regular OpenSSH then answers on port 22 over Tailscale and your installed key works.
+   (REMOTE-ACCESS.md says Angel's key is on the Pi too; confirm that login works before
+   switching it off.) Not done yet because the Pi cannot be reached.
+5. **Fallback link:** not possible while the Pi is off. The tunnel URL only lives on the Pi.
+
+**Next:** whoever is at the church first power-cycles the Pi in the booth and checks both
+connections (panel cable and Wi-Fi). When it shows online, Angel's bot runs step 4 and marks
+this DONE.
 
 ## Why
 Johnny needs to work on the heaters (RTU heat / setpoints, and the RTUs that
