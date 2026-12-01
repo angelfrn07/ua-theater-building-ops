@@ -28,10 +28,10 @@ UI on :8080. Keep BOTH connections plugged in — the panel wire AND the interne
   home rides on Tailscale, so shell access stays private even though the page is public.
 
 ## Who has access
-- Machine share: `power-church-bms` shared to Johnny's own Tailscale account 2026-11-30
-  (invite pending his accept; see requests/2026-11-30-johnny-remote-access.md).
-- Tailscale users: Angel (owner). Invites created for Aaron/Shana/Johnny; each
-  must install the Tailscale app + be admin-approved to use the PRIVATE path.
+- Checked in the Tailscale console 2026-12-01: Johnny and Shana are already USERS on Angel's
+  tailnet (joined 8/29). They only need the Tailscale app signed in and switched to Angel's tailnet.
+- Machine share of `power-church-bms` (email invite, pending accept): Johnny 11/30, Aaron 12/1.
+  Aaron is not a tailnet user (the free plan is full at 3), so the share is his private path.
 - The EASY public link + login was texted to Aaron (817-798-3074),
   Shana (214-535-5494), Johnny Ray (806-570-4594) and needs neither app nor invite.
 
